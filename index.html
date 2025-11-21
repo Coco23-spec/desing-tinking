@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Thinking Hidroponía</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8dcc8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .title p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .phases-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .phase {
+            display: grid;
+            grid-template-columns: 200px 1fr 150px 150px;
+            gap: 25px;
+            align-items: center;
+            padding: 25px;
+            border-radius: 12px;
+            background: #f8f6f3;
+            border-left: 5px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .phase:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .phase.empatizar { border-left-color: #3498db; }
+        .phase.definir { border-left-color: #e74c3c; }
+        .phase.idear { border-left-color: #f39c12; }
+        .phase.prototipar { border-left-color: #27ae60; }
+        .phase.evaluar { border-left-color: #9b59b6; }
+
+        .phase-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .phase.empatizar .phase-title { color: #3498db; }
+        .phase.definir .phase-title { color: #e74c3c; }
+        .phase.idear .phase-title { color: #f39c12; }
+        .phase.prototipar .phase-title { color: #27ae60; }
+        .phase.evaluar .phase-title { color: #9b59b6; }
+
+        .phase-description {
+            color: #34495e;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .dificultad {
+            background: #ffe5e5;
+            color: #c0392b;
+        }
+
+        .disfrute {
+            background: #e5f5e5;
+            color: #27ae60;
+        }
+
+        .metric-label {
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2em;
+            line-height: 1.8;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .chart-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .chart {
+            flex: 1;
+        }
+
+        .chart h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            gap: 15px;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bar {
+            width: 40px;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            transform: scaleY(1.05);
+        }
+
+        .bar-label {
+            font-size: 0.75em;
+            color: #7f8c8d;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .bar-dificultad {
+            background: linear-gradient(180deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .bar-disfrute {
+            background: linear-gradient(180deg, #27ae60 0%, #229954 100%);
+        }
+
+        @media (max-width: 768px) {
+            .phase {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .phase-title {
+                font-size: 1.4em;
+            }
+
+            .title h1 {
+                font-size: 1.8em;
+            }
+
+            .chart-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+            <h1>Design Thinking - Proyecto Hidroponía</h1>
+            <p>Experiencia educativa: Dificultades y Diversión en cada fase</p>
+        </div>
+
+        <div class="phases-container">
+            <!-- Empatizar -->
+            <div class="phase empatizar">
+                <div class="phase-title">Empatizar</div>
+                <div class="phase-description">
+                    Observamos las necesidades de estudiantes y docentes para crear un proyecto con motivo a cuidar el medio ambiente.
+                </div>
+                <div class="metric dificultad">
+                    <div class="metric-label">Dificultad</div>
+                    <div class="metric-value">⭐⭐</div>
+                </div>
+                <div class="metric disfrute">
+                    <div class="metric-label">Disfrute</div>
+                    <div class="metric-value">😊😊😊</div>
+                </div>
+            </div>
+
+            <!-- Definir -->
+            <div class="phase definir">
+                <div class="phase-title">Definir</div>
+                <div class="phase-description">
+                    Identificamos el problema central: "Falta de conciencia ambiental y aprovechamiento sostenible del agua en el colegio."
+                </div>
+                <div class="metric dificultad">
+                    <div class="metric-label">Dificultad</div>
+                    <div class="metric-value">⭐⭐⭐</div>
+                </div>
+                <div class="metric disfrute">
+                    <div class="metric-label">Disfrute</div>
+                    <div class="metric-value">😊😊</div>
+                </div>
+            </div>
+
+            <!-- Idear -->
+            <div class="phase idear">
+                <div class="phase-title">Idear</div>
+                <div class="phase-description">
+                    Proponemos sistemas de hidroponía escolar para cultivar alimentos saludables con mínimo consumo de agua.
+                </div>
+                <div class="metric dificultad">
+                    <div class="metric-label">Dificultad</div>
+                    <div class="metric-value">⭐⭐</div>
+                </div>
+                <div class="metric disfrute">
+                    <div class="metric-label">Disfrute</div>
+                    <div class="metric-value">😊😊😊😊</div>
+                </div>
+            </div>
+
+            <!-- Prototipar -->
+            <div class="phase prototipar">
+                <div class="phase-title">Prototipar</div>
+                <div class="phase-description">
+                    Construimos un modelo funcional a pequeña escala con materiales accesibles y económicos.
+                </div>
+                <div class="metric dificultad">
+                    <div class="metric-label">Dificultad</div>
+                    <div class="metric-value">⭐⭐⭐⭐</div>
+                </div>
+                <div class="metric disfrute">
+                    <div class="metric-label">Disfrute</div>
+                    <div class="metric-value">😊😊😊😊😊</div>
+                </div>
+            </div>
+
+            <!-- Evaluar -->
+            <div class="phase evaluar">
+                <div class="phase-title">Evaluar</div>
+                <div class="phase-description">
+                    Recibimos retroalimentación de estudiantes y docentes, mejorando el diseño y ampliando la participación.
+                </div>
+                <div class="metric dificultad">
+                    <div class="metric-label">Dificultad</div>
+                    <div class="metric-value">⭐⭐⭐</div>
+                </div>
+                <div class="metric disfrute">
+                    <div class="metric-label">Disfrute</div>
+                    <div class="metric-value">😊😊😊😊</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            ✨ El Design Thinking nos permitió convertir una idea ecológica en una experiencia educativa real, práctica y sostenible.
+        </div>
+
+        <div class="chart-container">
+            <div class="chart">
+                <h3>📊 Nivel de Dificultad por Fase</h3>
+                <div class="chart-bars">
+                    <div class="bar-group">
+                        <div class="bar bar-dificultad" style="height: 50px;"></div>
+                        <div class="bar-label">Empatizar</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-dificultad" style="height: 75px;"></div>
+                        <div class="bar-label">Definir</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-dificultad" style="height: 50px;"></div>
+                        <div class="bar-label">Idear</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-dificultad" style="height: 100px;"></div>
+                        <div class="bar-label">Prototipar</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-dificultad" style="height: 75px;"></div>
+                        <div class="bar-label">Evaluar</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart">
+                <h3>🎉 Nivel de Disfrute por Fase</h3>
+                <div class="chart-bars">
+                    <div class="bar-group">
+                        <div class="bar bar-disfrute" style="height: 60px;"></div>
+                        <div class="bar-label">Empatizar</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-disfrute" style="height: 40px;"></div>
+                        <div class="bar-label">Definir</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-disfrute" style="height: 80px;"></div>
+                        <div class="bar-label">Idear</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-disfrute" style="height: 100px;"></div>
+                        <div class="bar-label">Prototipar</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar bar-disfrute" style="height: 80px;"></div>
+                        <div class="bar-label">Evaluar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
